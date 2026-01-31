@@ -65,7 +65,7 @@ export default function Home() {
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
                             <h1 className="mb-4 text-5xl font-bold">
-                                The AI dispatcher eliminating 911 wait times
+                                Fab11 — AI-powered Emergency Response
                             </h1>
                             <p className="mb-8 text-xl text-gray-600">
                                 Human-in-the-loop emergency response system
@@ -192,7 +192,7 @@ export default function Home() {
                     style={{ color: "black", textAlign: "center" }}
                 >
                     Start personalizing your emergency response system. Start
-                    with Dispatch.
+                    with Fab11.
                 </h1>
                 <div
                     className="space-x-4"

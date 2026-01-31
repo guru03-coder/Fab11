@@ -1,18 +1,31 @@
 import dotenv
+import json
 
 dotenv.load_dotenv()
-from openai import AsyncOpenAI
 
 import os
 import websockets
-import json
 
 websocket_url = f"wss://api.hume.ai/v0/stream/models"
 
-HUME_API_KEY = os.getenv("HUME_API_KEY")
+HUME_API_KEY = os.getenv("HUME_API_KEY", "")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 
 
 async def eval(message: str, current_data: str):
+    if not OPENAI_API_KEY:
+        # Return mock evaluation when OpenAI key is not available
+        return json.dumps({
+            "recommendation": "Please provide more details about your emergency.",
+            "severity": "MODERATE",
+            "type": "Police",
+            "name": "",
+            "title": "Emergency Call",
+            "summary": "Caller reported an emergency.",
+            "location_name": ""
+        })
+    
+    from openai import AsyncOpenAI
     client = AsyncOpenAI()
     system_message = """
     You are an ai system to evaluate 911 transcripts. You should analyze the calls for their severity, type, name, type, title, summary, and location
@@ -64,6 +77,14 @@ interesting_emotions = [
 
 
 async def hume_eval(message: str):
+    if not HUME_API_KEY:
+        # Return mock emotion data when Hume key is not available
+        return [
+            {"emotion": "anxiety", "intensity": 0.6},
+            {"emotion": "fear", "intensity": 0.4},
+            {"emotion": "distress", "intensity": 0.3},
+        ]
+    
     async with websockets.connect(
         websocket_url, extra_headers={"X-Hume-Api-Key": HUME_API_KEY}
     ) as websocket:
@@ -101,3 +122,4 @@ async def hume_eval(message: str):
         ]
 
         return formatted_result
+

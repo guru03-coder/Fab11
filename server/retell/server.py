@@ -23,7 +23,14 @@ from server.geocoding import geocode, street_view
 
 print(os.path.join(os.path.dirname(__file__), ".env"))
 load_dotenv(override=True, dotenv_path=os.path.join(os.path.dirname(__file__), ".env"))
-retell = Retell(api_key=os.environ["RETELL_API_KEY"])
+
+RETELL_API_KEY = os.environ.get("RETELL_API_KEY", "")
+retell = None
+if RETELL_API_KEY:
+    try:
+        retell = Retell(api_key=RETELL_API_KEY)
+    except Exception as e:
+        print(f"Warning: Could not initialize Retell client: {e}")
 
 # Custom Twilio if you want to use your own Twilio API Key
 twilio_client = TwilioClient()

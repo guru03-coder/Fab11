@@ -4,8 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 
 import "leaflet/dist/leaflet.css";
 
-//@ts-expect-error trust me bro
-import { MaptilerLayer } from "@maptiler/leaflet-maptilersdk";
+// import { MaptilerLayer } from "@maptiler/leaflet-maptilersdk";
 import L from "leaflet";
 
 import PinBlack from "../../../../public/pin_black.png";
@@ -60,13 +59,12 @@ const Map: React.FC<MapProps> = ({ center, pins }) => {
                 keyboard: false,
             });
 
-            // Create a MapTiler Layer inside Leaflet
-            const mtLayer = new MaptilerLayer({
-                // Get your free API key at https://cloud.maptiler.com
-                apiKey: process.env.NEXT_PUBLIC_MAPTILER_API_KEY,
-            });
-
-            mtLayer.addTo(map.current);
+            // Use CartoDB Dark Matter for futuristic look (Free, no key needed)
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                subdomains: 'abcd',
+                maxZoom: 20
+            }).addTo(map.current);
         }
 
         // Update map center when center prop changes

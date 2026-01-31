@@ -1,7 +1,8 @@
 {
-  "name": "dispatcher_ai_client",
+  "name": "fab11",
   "version": "0.1.0",
   "private": true,
+  "author": "Fab11 Team",
   "scripts": {
     "build": "next build",
     "dev": "next dev",

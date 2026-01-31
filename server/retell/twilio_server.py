@@ -2,12 +2,18 @@ from twilio.rest import Client
 
 import os
 
+TWILIO_ACCOUNT_ID = os.environ.get("TWILIO_ACCOUNT_ID", "")
+TWILIO_AUTH_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "")
+
 
 class TwilioClient:
     def __init__(self):
-        self.client = Client(
-            os.environ["TWILIO_ACCOUNT_ID"], os.environ["TWILIO_AUTH_TOKEN"]
-        )
+        self.client = None
+        if TWILIO_ACCOUNT_ID and TWILIO_AUTH_TOKEN:
+            try:
+                self.client = Client(TWILIO_ACCOUNT_ID, TWILIO_AUTH_TOKEN)
+            except Exception as e:
+                print(f"Warning: Could not initialize Twilio client: {e}")
 
     # Create a new phone number and route it to use this server
     def create_phone_number(self, area_code, agent_id):

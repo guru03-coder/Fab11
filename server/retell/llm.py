@@ -1,4 +1,3 @@
-from openai import AsyncOpenAI
 import os
 from typing import List
 from .custom_types import (
@@ -13,13 +12,17 @@ from langchain_mistralai.chat_models import ChatMistralAI
 begin_sentence = "9-1-1, what's your emergency?"
 from server.prompts import SYSTEM_PROMPT
 
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+
 
 class LlmClient:
     def __init__(self):
-        self.client = AsyncOpenAI(
-            # organization=os.environ["OPENAI_ORGANIZATION_ID"],
-            api_key=os.environ["OPENAI_API_KEY"],
-        )
+        self.client = None
+        if OPENAI_API_KEY:
+            from openai import AsyncOpenAI
+            self.client = AsyncOpenAI(
+                api_key=OPENAI_API_KEY,
+            )
         # self.mistral = ChatMistralAI(api_key=os.environ["MISTRAL_API_KEY"])
 
     def draft_begin_message(self):
@@ -64,6 +67,19 @@ class LlmClient:
 
     async def draft_response(self, request: ResponseRequiredRequest):
         prompt = self.prepare_prompt(request)
+        
+        # If no OpenAI client, return a mock response
+        if not self.client:
+            mock_response = "I understand this is an emergency. Can you please provide me with more details about your location and the nature of the emergency?"
+            response = ResponseResponse(
+                response_id=request.response_id,
+                content=mock_response,
+                content_complete=True,
+                end_call=False,
+            )
+            yield response
+            return
+        
         stream = await self.client.chat.completions.create(
             model="gpt-4o",  # Or use a 3.5 model for speed
             messages=prompt,
@@ -88,3 +104,4 @@ class LlmClient:
             end_call=False,
         )
         yield response
+

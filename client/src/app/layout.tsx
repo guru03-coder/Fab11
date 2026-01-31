@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-    title: "DispatcherAI",
+    title: "Fab11",
     icons: [{ rel: "icon", url: "/favicon.ico" }],
 };
 

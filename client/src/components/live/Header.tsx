@@ -24,35 +24,35 @@ const Header = ({ connected }: { connected: boolean }) => {
     }, []);
 
     return (
-        <div className="flex h-[50px] w-full items-center border-b-2 border-[#C2C2C2] bg-white px-7">
-            <div className="flex-between w-full text-sm font-bold uppercase text-gray-800">
+        <div className="flex h-[60px] w-full items-center border-b border-white/10 bg-[#1a1f2e]/70 backdrop-blur-md px-7 fixed top-0 left-0 z-40 pl-20 shadow-neon-blue">
+            <div className="flex-between w-full text-sm font-bold uppercase text-white/90">
                 <div className="flex items-center space-x-3">
-                    <h1>Location</h1>
+                    <h1 className="tracking-widest text-cyan-400">Location Status</h1>
                     <div
                         className={cn(
-                            "h-3 w-3 rounded-full",
+                            "h-2 w-2 rounded-full shadow-[0_0_8px]",
                             connected
-                                ? "bg-green-500 ring-2 ring-green-500 ring-offset-2"
-                                : "bg-red-500 ring-2 ring-red-500 ring-offset-2",
+                                ? "bg-green-500 shadow-green-500"
+                                : "bg-red-500 shadow-red-500",
                         )}
                     />
                 </div>
 
-                <div className="flex-center space-x-4 font-normal">
-                    <p>{time} PDT</p>
+                <div className="flex-center space-x-6 font-normal">
+                    <p className="text-cyan-400/80 font-mono tracking-wider">{time} IST</p>
                     <div className="uppercase">
                         <Select defaultValue="SF">
-                            <SelectTrigger className="h-[30px] min-h-0 w-[200px] rounded-md border-[1px] border-[#D7D7D7] py-0 uppercase text-[#6C6C6C]">
+                            <SelectTrigger className="h-[32px] min-h-0 w-[240px] rounded-lg border border-cyan-500/30 bg-cyan-950/30 py-0 uppercase text-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.1)] focus:ring-cyan-500/50">
                                 <SelectValue placeholder="Location" />
                             </SelectTrigger>
-                            <SelectContent className="uppercase">
-                                <SelectItem value="SF" className="uppercase">
-                                    San Francisco, CA
+                            <SelectContent className="uppercase border-cyan-500/30 bg-[#1a1f2e]/95 backdrop-blur-xl text-cyan-400">
+                                <SelectItem value="SF" className="uppercase focus:bg-cyan-950/50 focus:text-cyan-300">
+                                    Kattankulathur, Chennai
                                 </SelectItem>
-                                <SelectItem value="BER" disabled>
+                                <SelectItem value="BER" disabled className="text-gray-600">
                                     Berkeley, CA
                                 </SelectItem>
-                                <SelectItem value="OAK" disabled>
+                                <SelectItem value="OAK" disabled className="text-gray-600">
                                     Oakland, CA
                                 </SelectItem>
                             </SelectContent>
